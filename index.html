@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Karat Calc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- هدر — دکمه منو حذف شده -->
+  <div class="header">
+    <div class="brand">
+      <div class="brand-mark">K</div>
+      <div class="brand-text">
+        <div class="brand-title">Karat Calc</div>
+        <div class="brand-sub">محاسبه‌گر عیار طلا</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" title="تغییر تم">◐</button>
+      <button class="icon-btn" id="detailsBtn" title="جزئیات">≡</button>
+    </div>
+  </div>
+
+  <div class="items-section">
+    <div class="items-wrap" id="itemsContainer"></div>
+    <button class="btn-add" id="addBtn" type="button">افزودن آبشده</button>
+  </div>
+
+  <!-- پنل پایین -->
+  <div class="bottom-panel">
+
+    <div class="summary-row">
+      <div class="s-item">
+        <div class="s-label">مجموع وزن (گرم)</div>
+        <div class="s-value" id="totalWeight">0</div>
+      </div>
+      <div class="s-item">
+        <div class="s-label">مجموع وزن × عیار</div>
+        <div class="s-value" id="totalWeighted">0</div>
+      </div>
+    </div>
+
+    <div class="avg-row">
+      <div class="a-label">عیار میانگین</div>
+      <div class="a-value" id="avgKarat">—</div>
+      <div class="a-formula" id="avgFormula"></div>
+    </div>
+
+    <div class="target-result-box">
+      <div class="target-side">
+        <label for="targetKarat">عیار هدف:</label>
+        <input type="text" id="targetKarat" value="750" inputmode="numeric">
+      </div>
+      <div class="result-side white" id="resultMessage">اطلاعات را وارد کنید…</div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- پنل جزئیات -->
+<div class="details-panel" id="detailsPanel">
+  <div class="details-backdrop" id="detailsBackdrop"></div>
+  <div class="details-sheet">
+    <div class="dp-handle"></div>
+    <h3>
+      <span>جزئیات محاسبه</span>
+      <button id="detailsClose">✕</button>
+    </h3>
+    <div class="details-rows" id="detailsRows"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
