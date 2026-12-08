@@ -176,12 +176,33 @@
   }
 
   function updateResult(avgKarat, totalWeight){
+
     const target = parseNumber(state.targetKarat);
+
     if (isNaN(target) || !(target > 0 && target <= 1000)) {
       setMessage('white', 'عیار هدف معتبر نیست');
       return;
     }
+    
     const diff = target - avgKarat;
+
+    // ۳. اگر هدف ۹۹۹ است (مخرج صفر)
+    if (target === PURE_KARAT) {
+        setMessage('red',
+        `<span class="amount">ممکن نیست</span>` +
+        `<span class="sub">برای ۹۹۹ همه‌ی مواد باید ۹۹۹ باشند</span>`
+        );
+        return;
+    }
+
+    // ۳. اگر هدف ۹۹۹ است (مخرج صفر)
+    if (target === PURE_KARAT) {
+        setMessage('white',
+        `<span class="amount">ممکن نیست</span>` +
+        `<span class="sub">برای ۹۹۹ همه‌ی مواد باید ۹۹۹ باشند</span>`
+        );
+        return;
+    }
 
     if (Math.abs(diff) < 0.01) {
       setMessage('white', 'نیازی به افزودن نیست');
@@ -190,15 +211,13 @@
 
     if (diff > 0) {
       const denom = PURE_KARAT - target;
-      if (denom <= 0) {
-        setMessage('white', 'عیار هدف باید کمتر از ۹۹۹ باشد');
-        return;
-      }
+
       const need = totalWeight * diff / denom;
       setMessage('green',
         `<span class="amount">${fmt(need,2)} گرم</span>` +
         `<span class="sub">طلای خالص ۹۹۹</span>`
       );
+
       return;
     }
 

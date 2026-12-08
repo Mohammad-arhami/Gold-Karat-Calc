@@ -7,21 +7,31 @@
   --gold-dim:#b8962e;
   --green:#4ade80;
   --red:#f87171;
-  --muted:#a9b8cc;
+  --muted:#acb9c9;
   --line:rgba(255,255,255,.06);
   --gold-line:rgba(232,197,71,.28);
   --shadow:0 4px 18px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.03) inset;
   --card-shadow:0 2px 10px rgba(0,0,0,.25);
 }
+
+
 *{
-  box-sizing:border-box;margin:0;padding:0;min-width:0;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  min-width:0;
   font-family:"Vazirmatn",Tahoma,sans-serif;
   font-optical-sizing:auto;
   font-weight:400;
   font-style:normal;
   -webkit-tap-highlight-color:transparent;
 }
-html,body{height:100%;overflow:hidden}
+
+html,body{
+    height:100%;
+    overflow:hidden
+}
+
 body{
   font-size:16px;
   line-height:1.35;
@@ -66,7 +76,12 @@ body{
   position:relative;
   transition:all .3s;
 }
-.brand{display:flex;align-items:center;gap:10px}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
 
 /* لوگو با افکت درخشش سریع‌تر */
 .brand-mark{
@@ -99,19 +114,37 @@ body{
 .brand-title{font-size:.95rem;font-weight:700;color:var(--white)}
 .brand-sub{font-size:.6rem;color:var(--muted)}
 
-.header-actions{display:flex;gap:6px;align-items:center;position:relative}
+.header-actions{
+    display:flex;
+    gap:6px;
+    align-items:center;
+    position:relative;
+}
+
 .icon-btn{
   width:38px;height:38px;
   border-radius:50%;
   border:1px solid var(--line);
   background:rgba(255,255,255,.03);
   color:var(--muted);
-  display:grid;place-items:center;
-  cursor:pointer;font-size:1rem;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  font-size:1rem;
   transition:color .2s, border-color .2s, background .2s;
 }
-.icon-btn:hover{color:var(--gold);border-color:var(--gold-line);background:rgba(232,197,71,.1)}
-.icon-btn.active{color:var(--gold);border-color:var(--gold-line);background:rgba(232,197,71,.1)}
+
+.icon-btn:hover{
+    color:var(--gold);
+    border-color:var(--gold-line);
+    background:rgba(232,197,71,.1);
+}
+
+.icon-btn.active{
+    color:var(--gold);
+    border-color:var(--gold-line);
+    background:rgba(232,197,71,.1);
+}
 
 /* ===== آبشده‌ها ===== */
 .items-section{
@@ -134,8 +167,12 @@ body{
   scrollbar-width:thin;
   scrollbar-color:rgba(255,255,255,.2) transparent;
 }
+
 .items-wrap::-webkit-scrollbar{width:5px}
-.items-wrap::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:10px}
+.items-wrap::-webkit-scrollbar-thumb{
+    background:rgba(255,255,255,.2);
+    border-radius:10px;
+}
 
 .item-row{
   display:grid;
@@ -145,15 +182,29 @@ body{
   padding:4px 0;
   border-bottom:1px dashed var(--line);
 }
-.item-row:last-child{border-bottom:none}
+
+.item-row:last-child{
+    border-bottom:none;
+}
+
 .item-label{
   grid-column:1 / -1;
   font-size:.65rem;
   color:var(--muted);
   font-weight:600;
 }
-.field{display:flex;flex-direction:column;gap:2px}
-.field label{font-size:.6rem;color:var(--muted)}
+
+.field{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+}
+
+.field label{
+    font-size:.6rem;
+    color:var(--muted);
+}
+
 .field input{
   width:100%;
   padding:6px 8px;
@@ -167,8 +218,15 @@ body{
   transition:border-color .15s, box-shadow .15s;
   text-align:center;
 }
-.field input:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(232,197,71,.12)}
-.field input.invalid{border-color:var(--red)}
+
+.field input:focus{
+    border-color:var(--gold);
+    box-shadow:0 0 0 2px rgba(232,197,71,.12);
+}
+
+.field input.invalid{
+    border-color:var(--red);
+}
 
 .result-box{
   display:flex;
@@ -182,8 +240,17 @@ body{
   min-width:74px;
   font-variant-numeric:tabular-nums;
 }
-.result-box .rb-label{font-size:.55rem;color:var(--muted)}
-.result-box .rb-value{font-size:.82rem;font-weight:700;color:var(--white)}
+
+.result-box .rb-label{
+    font-size:.55rem;
+    color:var(--muted);
+}
+
+.result-box .rb-value{
+    font-size:.82rem;
+    font-weight:700;
+    color:var(--white);
+}
 
 .btn-delete{
   width:32px;
@@ -196,8 +263,14 @@ body{
   cursor:pointer;
   transition:background .15s;
 }
-.btn-delete:hover{background:rgba(248,113,113,.3)}
-.btn-delete:disabled{opacity:.3;cursor:not-allowed}
+
+.btn-delete:hover{
+    background:rgba(248,113,113,.3);
+}
+.btn-delete:disabled{
+    opacity:.3;
+    cursor:not-allowed;
+}
 
 /* ===== دکمه افزودن ===== */
 .btn-add{
@@ -222,6 +295,7 @@ body{
   position:relative;
   overflow:hidden;
 }
+
 .btn-add::before{
   content:"";
   position:absolute;
@@ -230,14 +304,20 @@ body{
   transform:translateX(-100%);
   transition:transform .5s ease;
 }
+
 .btn-add:hover{
   background:linear-gradient(135deg, rgba(232,197,71,.26), rgba(232,197,71,.08));
   border-color:rgba(232,197,71,.7);
   transform:translateY(-1px);
   box-shadow:0 4px 14px rgba(232,197,71,.25);
 }
-.btn-add:hover::before{transform:translateX(100%)}
-.btn-add:active{transform:translateY(0) scale(.98)}
+
+.btn-add:hover::before{
+    transform:translateX(100%);
+}
+.btn-add:active{
+    transform:translateY(0) scale(.98);
+}
 
 /* ============================================================
    پنل پایین
@@ -260,14 +340,26 @@ body{
   grid-template-columns:1fr 1fr;
   gap:6px;
 }
+
 .summary-row .s-item{
   text-align:center;
   padding:3px 6px;
   border-radius:6px;
   background:rgba(255,255,255,.03);
 }
-.summary-row .s-label{font-size:.58rem;color:var(--muted);margin-bottom:0px}
-.summary-row .s-value{font-size:.88rem;font-weight:700;color:var(--white);font-variant-numeric:tabular-nums}
+
+.summary-row .s-label{
+    font-size:.58rem;
+    color:var(--muted);
+    margin-bottom:0px;
+}
+
+.summary-row .s-value{
+    font-size:.88rem;
+    font-weight:700;
+    color:var(--white);
+    font-variant-numeric:tabular-nums;
+}
 
 .avg-row{
   text-align:center;
@@ -276,9 +368,26 @@ body{
   border:1px solid var(--gold-line);
   background:rgba(232,197,71,.06);
 }
-.avg-row .a-label{font-size:.58rem;color:var(--muted);margin-bottom:0px}
-.avg-row .a-value{font-size:1.25rem;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.1}
-.avg-row .a-formula{font-size:.52rem;color:var(--muted);margin-top:0px}
+
+.avg-row .a-label{
+    font-size:.58rem;
+    color:var(--muted);
+    margin-bottom:0px;
+}
+
+.avg-row .a-value{
+    font-size:1.25rem;
+    font-weight:700;
+    color:var(--gold);
+    font-variant-numeric:tabular-nums;
+    line-height:1.1;
+}
+
+.avg-row .a-formula{
+    font-size:.52rem;
+    color:var(--muted);
+    margin-top:0px;
+}
 
 .target-result-box{
   display:grid;
@@ -291,6 +400,7 @@ body{
   border:1px solid rgba(255,255,255,.1);
   min-height:38px;
 }
+
 .target-side{
   display:flex;
   align-items:center;
@@ -298,7 +408,13 @@ body{
   padding-left:8px;
   border-left:1px solid rgba(255,255,255,.1);
 }
-.target-side label{font-size:.62rem;color:var(--muted);white-space:nowrap}
+
+.target-side label{
+    font-size:.62rem;
+    color:var(--muted);
+    white-space:nowrap;
+}
+
 .target-side input{
   width:70px;
   padding:3px 6px;
@@ -312,7 +428,11 @@ body{
   text-align:center;
   font-weight:700;
 }
-.target-side input:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(232,197,71,.12)}
+
+.target-side input:focus{
+    border-color:var(--gold);
+    box-shadow:0 0 0 2px rgba(232,197,71,.12);
+}
 
 .result-side{
   display:flex;
@@ -324,10 +444,28 @@ body{
   gap:0px;
   width:100%;
 }
-.result-side .amount{font-size:1rem;font-weight:700;color:var(--white)}
-.result-side .sub{font-size:.65rem;color:var(--muted)}
-.result-side.green .amount{color:var(--green)}
-.result-side.gold .amount{color:var(--gold)}
+
+.result-side .amount{
+    font-size:1rem;
+    font-weight:700;
+    color:var(--white);
+}
+
+.result-side .sub{
+    font-size:.65rem;
+    color:var(--muted);
+}
+
+.result-side.green .amount{
+    color:var(--green);
+}
+
+.result-side.gold .amount{
+    color:var(--gold);
+}
+.result-side.red .amount{
+    color:rgb(240, 19, 19);
+}
 
 /* ============================================================
    پنل جزئیات
@@ -339,13 +477,19 @@ body{
   opacity:0;
   transition:opacity .3s ease;
 }
-.details-panel.open{pointer-events:auto;opacity:1}
+
+.details-panel.open{
+    pointer-events:auto;
+    opacity:1;
+}
+
 .details-backdrop{
   position:absolute;inset:0;
   background:rgba(0,0,0,.5);
   backdrop-filter:blur(4px);
   -webkit-backdrop-filter:blur(4px);
 }
+
 .details-sheet{
   position:absolute;
   left:0;right:0;bottom:0;
@@ -362,44 +506,82 @@ body{
   max-height:80vh;
   overflow-y:auto;
 }
-.details-panel.open .details-sheet{transform:translateY(0)}
+
+.details-panel.open .details-sheet{
+    transform:translateY(0);
+}
+
 .dp-handle{
-  width:40px;height:4px;border-radius:2px;
+  width:40px;
+  height:4px;
+  border-radius:2px;
   background:rgba(255,255,255,.2);
   margin:0 auto 12px;
 }
+
 .details-sheet h3{
-  font-size:.88rem;font-weight:700;color:var(--gold);
+  font-size:.88rem;
+  font-weight:700;
+  color:var(--gold);
   margin-bottom:14px;
-  display:flex;justify-content:space-between;align-items:center;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
+
 .details-sheet h3 button{
   background:rgba(255,255,255,.05);
   border:1px solid var(--line);
   color:var(--muted);
-  cursor:pointer;font-size:.9rem;
-  width:30px;height:30px;border-radius:50%;
-  display:grid;place-items:center;
+  cursor:pointer;
+  font-size:.9rem;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
   transition:background .2s, color .2s;
 }
-.details-sheet h3 button:hover{background:rgba(255,255,255,.1);color:var(--white)}
-.details-rows{display:flex;flex-direction:column;gap:6px}
+
+.details-sheet h3 button:hover{
+    background:rgba(255,255,255,.1);
+    color:var(--white);
+}
+
+.details-rows{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
 .details-row{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:10px 12px;border-radius:9px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 12px;
+  border-radius:9px;
   background:rgba(255,255,255,.03);
   font-size:.76rem;
   border:1px solid rgba(255,255,255,.04);
   transition:all .3s;
 }
-.details-row .dr-label{color:var(--muted)}
-.details-row .dr-value{font-weight:700;color:var(--white);font-variant-numeric:tabular-nums}
+
+.details-row .dr-label{
+    color:var(--muted);
+}
+.details-row .dr-value{
+    font-weight:700;
+    color:var(--white);
+    font-variant-numeric:tabular-nums;
+}
 
 /* ============================================================
    موبایل
    ============================================================ */
 @media (max-width:520px){
-  body{padding:6px}
+  body{
+    padding:6px
+}
   .app{padding:7px;gap:6px;max-height:calc(100vh - 12px)}
   .items-section{padding:6px}
   .section-label{font-size:.64rem;margin-bottom:4px}
@@ -453,20 +635,28 @@ body.light{
   --shadow:0 8px 30px rgba(60,80,120,.15);
   --card-shadow:0 2px 12px rgba(60,80,120,.1);
 }
-body.light .field input, body.light .target-side input{background:#f5f8fc;border-color:rgba(60,80,120,.18);color:#1a2332}
+
+body.light .field input, body.light .target-side input{
+    background:#f5f8fc;
+    /* border-color:rgba(60,80,120,.18); */
+    color:#1a2332;
+}
 
 body.light .app, body.light .header, body.light .items-section, body.light .bottom-panel{
   border:1px solid rgba(60,80,120,.2);
   box-shadow:0 4px 12px rgba(60,80,120,.12);
 }
+
 body.light .summary-row .s-item, body.light .result-box{
   background:rgba(60,80,120,.06);
   border:1px solid rgba(60,80,120,.12);
 }
+
 body.light .avg-row{
   background:rgba(166,124,0,.08);
   border:1px solid rgba(166,124,0,.35);
 }
+
 body.light .target-result-box{
   background:rgba(255,255,255,.7);
   border:1px solid rgba(60,80,120,.15);
@@ -500,7 +690,18 @@ body.light .btn-add:hover{
   box-shadow:0 6px 16px rgba(212, 160, 23, .4);
 }
 
-body.light .details-sheet{background:#eef2f7;border-color:rgba(60,80,120,.18)}
-body.light .details-row{background:rgba(60,80,120,.05);border-color:rgba(60,80,120,.1)}
-body.light .dp-handle{background:rgba(60,80,120,.2)}
-body.light .details-sheet h3 button{background:rgba(60,80,120,.08);border-color:rgba(60,80,120,.15)}
+body.light .details-sheet{
+    background:#eef2f7;
+    border-color:rgba(60,80,120,.18);
+}
+body.light .details-row{
+    background:rgba(60,80,120,.05);
+    border-color:rgba(60,80,120,.1);
+}
+body.light .dp-handle{
+    background:rgba(60,80,120,.2);
+}
+body.light .details-sheet h3 button{
+    background:rgba(60,80,120,.08);
+    border-color:rgba(60,80,120,.15);
+}
