@@ -63,7 +63,7 @@
 
   const detailsBtn = document.getElementById('detailsBtn');
   const themeToggle = document.getElementById('themeToggle');
-  
+
   const detailsPanel = document.getElementById('detailsPanel');
   const detailsBackdrop = document.getElementById('detailsBackdrop');
   const detailsClose = document.getElementById('detailsClose');
@@ -219,10 +219,8 @@
     const diff = target - avg;
     let needText = '—';
     let needLabel = '—';
-    
     if (Math.abs(diff) < 0.01){
-      needText = '۰'; 
-      needLabel = 'نیازی نیست';
+      needText = '۰'; needLabel = 'نیازی نیست';
     } else if (diff > 0){
       const denom = PURE_KARAT - target;
       if (denom > 0){
@@ -233,7 +231,6 @@
       needText = fmt(totalWeight * (avg - target) / target, 2) + ' گرم';
       needLabel = 'ناخالصی لازم';
     }
-    
     detailsRows.innerHTML = `
       <div class="details-row"><span class="dr-label">تعداد آبشده</span><span class="dr-value">${toPersianDigits(state.items.length)}</span></div>
       <div class="details-row"><span class="dr-label">مجموع وزن</span><span class="dr-value">${fmt(totalWeight,2)} گرم</span></div>
@@ -277,7 +274,6 @@
     document.body.classList.toggle('light');
   });
 
-  // شروع برنامه
   renderItems();
   recalc();
 })();
