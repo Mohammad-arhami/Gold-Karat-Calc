@@ -44,8 +44,8 @@
 
   const state = {
     items: [
-      { weight: "10", karat: "750" },
-      { weight: "20", karat: "700" }
+      { weight: "", karat: "" },
+      { weight: "", karat: "" }
     ],
     targetKarat: "750"
   };
@@ -81,7 +81,7 @@
   function isValidItem(it){
     const w = parseNumber(it.weight);
     const k = parseNumber(it.karat);
-    return !isNaN(w) && w > 0 && !isNaN(k) && k > 0 && k <= 1000;
+    return !isNaN(w) && w > 0 && !isNaN(k) && k > 0 && k < 1000;
   }
 
   function renderItems(){
@@ -139,7 +139,7 @@
       const w = parseNumber(it.weight);
       const k = parseNumber(it.karat);
       const validW = !isNaN(w) && w > 0;
-      const validK = !isNaN(k) && k > 0 && k <= 1000;
+      const validK = !isNaN(k) && k > 0 && k < 1000;
       const valid = validW && validK;
 
       wInput.classList.toggle('invalid', (it.weight !== '' && !validW));
